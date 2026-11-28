@@ -104,6 +104,24 @@ Eight AUR update candidates remain: accounts-qml-module, kwin-x11, lib32-libtirp
 
 `systemd-userdbd` still carries the earlier boot failure state. The finalizer will retest it after the systemd package update. Final NVIDIA provider correction, system Flatpaks, reboot, and actual hardware acceptance remain open. Retain existing snapshots and boot backups until those checks pass; free root space was approximately 18 GiB before the final user GPU runtime download.
 
+## Final pre-reboot verification — 2026-11-29
+
+The explicit repository-qualified NVIDIA transaction completed. The old 580xx providers were removed; literal installed package names now confirm all four packages at **620.73.04-1**: `nvidia-utils`, `lib32-nvidia-utils`, `opencl-nvidia`, and `lib32-opencl-nvidia`.
+
+The finalizer completed successfully and fresh SSH checks confirmed:
+
+- Package database: no errors.
+- Plasma workspace: 6756 files, 0 altered.
+- Stable and LTS module files: NVIDIA620 and the required camera DKMS components checked.
+- User and system Flatpak updates completed. The system scope has no pending Flatpak updates at check time. Matching NVIDIA620 GL and GL32 extensions are installed system-wide, and the GL extension is also installed in the user scope.
+- `sshd` is both enabled and active for post-reboot access.
+- `systemd-userdbd` was restarted after its update; `userdbctl user` succeeded. No failed system services remain in the fresh check.
+- All five Btrfs device-error counters remain zero.
+
+The running kernel is still7.2.7 until reboot. The next acceptance test is booting **stable7.3.6**, logging into KDE, and checking the live NVIDIA driver, networking, audio, camera streaming, and fingerprint behavior. RC7.4 camera support remains unaccepted.
+
+Root free space is now approximately **7GiB** after the updates, runtime downloads, and retained backups. After the stable boot is accepted, identify and prune redundant maintenance archives, unneeded Flatpak runtimes, and package-cache versions while retaining a verified rollback snapshot and its matching boot backup. Do not start further AUR builds before recovering adequate space. The eight AUR candidates and the HytaleLauncher GNOME48 runtime limitation remain open; this is not a fully accepted post-reboot hardware baseline yet.
+
 ## Sources
 
 - Live SSH command output from this maintenance session: `pacman -Q/-Qkk`, `journalctl`, `loginctl`, `dkms status`, `nvidia-smi`, `cam --list`, `nmcli`, and `checkupdates`.

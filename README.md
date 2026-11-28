@@ -133,7 +133,7 @@ This repository is useful for:
 
 ## Current Baseline
 
-Latest field check: [2026-11-28 recovery and maintenance](docs/maintenance-2026-11-28.md). Plasma login was restored and the full repository update installed (stable kernel 7.3.6 / Plasma 6.8.3); final NVIDIA library alignment, system Flatpaks, and post-reboot hardware acceptance are still pending. The July baseline below is historical.
+Latest field check: [2026-11-28 recovery and maintenance](docs/maintenance-2026-11-28.md). Plasma login was restored and the full repository update installed (stable kernel 7.3.6 / Plasma 6.8.3); NVIDIA620 library alignment and Flatpak updates are verified; post-reboot hardware acceptance and backup/runtime space cleanup are still pending. The July baseline below is historical.
 
 - Tested on `linux-cachyos` `7.1.2-3` / `linux-cachyos-rc` `7.2.rc1-2` (July 2026)
 - KDE Plasma `6.7.2`, NVIDIA driver `610`, Mesa `26.1.3`
