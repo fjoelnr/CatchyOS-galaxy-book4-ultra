@@ -1,6 +1,23 @@
 # Fingerprint Sensor — LighTuning ETU905A80-E
 
-## Status: ✅ Working (sudo + fprintd)
+## Latest local field check — 2026-11-29
+
+The installed `libfprint 1.94.100-2.1` matches the distribution's package files.
+The old fork source still exists locally, but that is not evidence that its library
+is installed. After a full reboot, the user replied `+` to a combined hardware
+check that included local `fprintd-verify`; this was interpreted as a positive test.
+No independent biometric trace was collected, and no upstream merge status is inferred.
+
+Test the current packaged library from the active local session before applying an
+older fork. An enrollment query over SSH can be denied by polkit; that denial alone
+does not diagnose a sensor failure. See the [dated maintenance report](../docs/maintenance-2026-11-28.md).
+
+## Historical fork-based setup
+
+The instructions below document the earlier installation and its 1.94.9-era workaround.
+Recheck applicability before replacing a newer working distribution library.
+
+## Historical status: working (sudo + fprintd)
 
 The Samsung Galaxy Book 4 Ultra ships with a LighTuning (Egis Technology) ETU905A80-E
 fingerprint sensor (`1c7a:05a1`). It is a **Match-on-Chip (MoC)** sensor that uses the

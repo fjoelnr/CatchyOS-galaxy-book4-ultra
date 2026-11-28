@@ -1,5 +1,9 @@
 # Status
 
+## Latest field check — 2026-11-29
+
+Plasma login recovery is user-confirmed and package integrity is clean. Storage checks passed and the full repository update was installed. Matching NVIDIA 620 libraries and Flatpak updates are verified, persistent SSH is enabled, and no failed system services remain. Stable 7.3.6 reboot, live NVIDIA 620, persistent SSH, and service health are accepted; the user confirmed the combined hardware checklist. Bounded cleanup and the explicitly approved WoWUp 2.25.5 update are verified,19 GiB are free, and rollback pairs remain retained. Other AUR candidates and the field report's remaining limitations stay separate. See [the dated maintenance report](maintenance-2026-11-28.md) for current evidence and its limits. The summary below describes the earlier documented setup.
+
 ## Summary
 
 This repository currently documents a mostly working CachyOS setup for the Samsung Galaxy Book 4 Ultra (`NP960XGL-XG1DE`).

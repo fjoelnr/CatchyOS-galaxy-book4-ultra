@@ -17,7 +17,7 @@ pacman -Q | grep -E 'linux-cachyos|nvidia|libfprint|fprintd|pipewire'
 
 ## Audio
 
-Expected state: internal speakers work on `linux-cachyos-rc` without the `max98390-hda` DKMS module.
+Expected state: internal speakers work on the accepted stable `linux-cachyos` baseline without the old `max98390-hda` DKMS module. Use the dated field report to select the tested kernel, rather than assuming an RC is required.
 
 ```bash
 lsmod | grep max98390
@@ -45,7 +45,7 @@ Interpretation:
 
 ## Fingerprint
 
-Expected state: `libfprint-egismoc-sdcp` is installed and enrolled fingerprints survive reboot.
+Expected state: the currently installed library passes local fingerprint verification and enrolled fingerprints survive reboot. Do not force the historical fork over a newer working distribution library.
 
 ```bash
 pkg-config --modversion libfprint-2
@@ -55,8 +55,10 @@ fprintd-verify
 
 Interpretation:
 
-- good: `libfprint` reports the SDCP-capable version and verification succeeds
+- good: local verification succeeds before and after reboot
 - bad: enrollment disappears after reboot or `fprintd-verify` cannot match
+
+Run fingerprint commands in the laptop's active local session; polkit can reject an SSH-only query even when the device works.
 
 ## Camera
 
