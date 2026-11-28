@@ -147,7 +147,7 @@ SSH, Ethernet/Wi-Fi, and service health were checked live. The user replied `+`
 to a combined speaker/camera/fingerprint checklist; this is recorded as user
 confirmation rather than an independently recorded camera stream or biometric trace.
 
-Latest field check: [2026-11-28 recovery and maintenance](docs/maintenance-2026-11-28.md). Plasma login was restored and the full repository update installed (stable kernel 7.3.6 / Plasma 6.8.3); NVIDIA620 alignment, Flatpak updates, and the stable-kernel reboot are verified; bounded cache cleanup and the explicitly authorized WoWUp update remain pending. The July baseline below is historical.
+Latest field check: [2026-11-28 recovery and maintenance](docs/maintenance-2026-11-28.md). Plasma login was restored and the full repository update installed (stable kernel 7.3.6 / Plasma 6.8.3); NVIDIA 620 alignment, Flatpak updates, and the stable-kernel reboot are verified; the authorized WoWUp 2.25.5 update and bounded cleanup are complete, with19 GiB free and verified rollback pairs retained. The July baseline below is historical.
 
 - Tested on `linux-cachyos` `7.1.2-3` / `linux-cachyos-rc` `7.2.rc1-2` (July 2026)
 - KDE Plasma `6.7.2`, NVIDIA driver `610`, Mesa `26.1.3`
