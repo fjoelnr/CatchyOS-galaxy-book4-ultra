@@ -39,7 +39,7 @@ The cause of the zero-filled files is **unknown**. The inspected boot journal co
 
 The broad package check found differences in locally rebuilt camera packages and ordinary configuration files. Those are not, by themselves, proof of additional corruption. In particular, preserve the existing libcamera build rather than overwriting it just to make the stock-package checksum match.
 
-## Update plan — prepared, not executed
+## Initial update plan — 2026-11-28
 
 A fresh `checkupdates` run against a separate temporary sync database found **751 installed packages with updates**. A prospective full transaction resolved successfully without installation. Selected targets at check time:
 
@@ -77,9 +77,32 @@ The installed database also had two pre-existing missing dependencies: `intel-ip
 - Legacy Intel HAL: `icamerasrc-git`, `intel-ipu6-camera-hal-git`, `intel-ipu6-camera-bin`.
 - Orphan 32-bit multimedia chain: `lib32-gst-plugins-base-libs`, `lib32-gstreamer`, `lib32-libcap`, `lib32-pam`.
 
-No installed package outside these chains required them, and the active camera relay uses libcamera. The reviewed AUR alternatives would require extra builds and include an old libcap version constraint. The prepared retry therefore removes exactly these seven packages **after the snapshot and boot backup**, using ordinary dependency-checked `pacman -R`, before the full upgrade. This cleanup has not yet been executed. It does not remove the active libcamera pipeline, the camera DKMS fixes, Steam, or the matching 32-bit NVIDIA packages in the full update target list.
+No installed package outside these chains required them, and the active camera relay uses libcamera. The reviewed AUR alternatives would require extra builds and include an old libcap version constraint. The prepared retry therefore removes exactly these seven packages **after the snapshot and boot backup**, using ordinary dependency-checked `pacman -R`, before the full upgrade. This cleanup completed before the full package transaction; see the subsequent verification below. It does not remove the active libcamera pipeline, the camera DKMS fixes, Steam, or the matching 32-bit NVIDIA packages in the full update target list.
 
 The retry also copies the last 200 maintenance-log lines into the operator's private cache on exit, avoiding another manual privileged-log handoff. Local administrative authentication is still required to start it.
+
+## Package update verification — 2026-11-29
+
+The package log confirms the seven-package cleanup at 2026-11-28 23:48 CET and a full `pacman -Syu` transaction completed at 23:52 CET. A later repeat of the maintenance runner stopped on already-removed legacy package names; that repeat does not mean the earlier update failed.
+
+Verified installed versions: stable `7.3.6-3`, LTS `6.18.65-1`, RC `7.4.rc4-1`, Plasma `6.8.3-1.1`, systemd `262.2-1`, NVIDIA userspace `620.73.04-1`. The **running** kernel remains `7.2.7-1-cachyos` until reboot; the new driver has not been loaded or accepted in a fresh graphical session.
+
+Fresh checks:
+
+- `pacman -Dk`: no database errors.
+- `pacman -Qkk plasma-workspace`: **6756 total files, 0 altered files**.
+- Stable and LTS module files report NVIDIA `620.73.04`; all three camera DKMS components are installed for both kernel variants.
+- The RC tree has the stock OV02C10 module rather than the patched DKMS copy. Camera support on RC `7.4` is not accepted; select stable for normal use.
+- The locally built libcamera library has no unresolved shared-library dependency.
+- No repository updates remained against the newly synchronized package database at check time.
+
+The full transaction retained the three legacy NVIDIA 580xx providers despite the unqualified target names. They were upgraded within their old series and are still inconsistent with the 620 driver. A separate print-only plan explicitly qualifying `cachyos-v3/lib32-nvidia-utils`, `cachyos-v3/opencl-nvidia`, and `cachyos-v3/lib32-opencl-nvidia` selects exactly `620.73.04-1`. A small idempotent finalizer is staged for local sudo execution; it does not repeat removals or the large boot archives.
+
+User-scope Flatpak updates completed successfully. The NVIDIA `620-73-04` user runtime extension is installed in advance of reboot. The sole user-scope app is HytaleLauncher, whose GNOME 48 runtime is flagged end-of-life by Flatpak; no arbitrary application replacement was made. System-scope Flatpaks are pending in the finalizer, together with both 64-bit and 32-bit NVIDIA 620 extensions and persistent SSH startup.
+
+Eight AUR update candidates remain: accounts-qml-module, kwin-x11, lib32-libtirpc, lib32-mpg123, lib32-openal, lib32-orc, litehtml0.9, and wowup-cf-bin. They were not blindly built or installed. Several are no longer required by installed packages; that fact alone is not proof that manually installed applications do not use them. The current Wayland session does not need the old X11 compositor for this acceptance test.
+
+`systemd-userdbd` still carries the earlier boot failure state. The finalizer will retest it after the systemd package update. Final NVIDIA provider correction, system Flatpaks, reboot, and actual hardware acceptance remain open. Retain existing snapshots and boot backups until those checks pass; free root space was approximately 18 GiB before the final user GPU runtime download.
 
 ## Sources
 

@@ -2,7 +2,7 @@
 
 ## Latest field check — 2026-11-28
 
-Plasma login recovery is user-confirmed and package integrity is clean. A full update is prepared but has not run; storage checks, matching NVIDIA 32-bit libraries, and post-reboot hardware acceptance remain open. See [the dated maintenance report](maintenance-2026-11-28.md) for current evidence and its limits. The summary below describes the earlier documented setup.
+Plasma login recovery is user-confirmed and package integrity is clean. Storage checks passed and the full repository update was installed. Final matching NVIDIA 32-bit/OpenCL libraries, system Flatpaks, and post-reboot hardware acceptance remain open. See [the dated maintenance report](maintenance-2026-11-28.md) for current evidence and its limits. The summary below describes the earlier documented setup.
 
 ## Summary
 
