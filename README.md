@@ -133,6 +133,8 @@ This repository is useful for:
 
 ## Current Baseline
 
+Latest field check: [2026-11-28 recovery and maintenance](docs/maintenance-2026-11-28.md). Plasma login was restored and verified on kernel 7.2.7; the proposed full update and post-reboot hardware acceptance are still pending. The July baseline below is historical.
+
 - Tested on `linux-cachyos` `7.1.2-3` / `linux-cachyos-rc` `7.2.rc1-2` (July 2026)
 - KDE Plasma `6.7.2`, NVIDIA driver `610`, Mesa `26.1.3`
 - Speaker fix: in `linux-cachyos` stable since 7.0 — RC kernel no longer required

@@ -1,5 +1,9 @@
 # Status
 
+## Latest field check — 2026-11-28
+
+Plasma login recovery is user-confirmed and package integrity is clean. A full update is prepared but has not run; storage checks, matching NVIDIA 32-bit libraries, and post-reboot hardware acceptance remain open. See [the dated maintenance report](maintenance-2026-11-28.md) for current evidence and its limits. The summary below describes the earlier documented setup.
+
 ## Summary
 
 This repository currently documents a mostly working CachyOS setup for the Samsung Galaxy Book 4 Ultra (`NP960XGL-XG1DE`).
