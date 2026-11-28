@@ -16,7 +16,7 @@ After recovery:
 - `pacman -Qkk plasma-workspace` reported **6786 total files, 0 altered files**.
 - A complete reboot acceptance test has not yet been performed.
 
-The cause of the zero-filled files is **unknown**. The inspected boot journal contained no demonstrated Btrfs/NVMe I/O failure. SMART and Btrfs device-counter checks require local administrative authentication and remain pending. Do not infer healthy storage solely from a successful desktop recovery.
+The cause of the zero-filled files is **unknown**. The inspected boot journal contained no demonstrated Btrfs/NVMe I/O failure. The subsequent administrative preflight passed NVMe SMART health with no critical warning or media errors; all five Btrfs device-error counters were zero. These checks do not establish the cause of the zero-filled files.
 
 ## Observed baseline before the next system update
 
@@ -65,6 +65,21 @@ It then runs a full `pacman -Syu` transaction with the three matching NVIDIA lib
 The existing camera and fingerprint hooks **print reminders only**. They do not rebuild either customization. At this check, libcamera itself was not in the pending repository update set; libfprint was a package-release update within `1.94.100`. Do not reinstall the old SDCP fork solely because its source directory still exists.
 
 AUR and Flatpak updates were discovered but not installed. Review the AUR build recipes and camera-related packages separately after the official repository transaction; then update Flatpaks against the final driver version. Post-reboot desktop, audio, camera streaming, fingerprint persistence, networking, and NVIDIA checks remain required before declaring a new fully working hardware baseline.
+
+## First maintenance attempt and corrected retry
+
+The first attempt stopped **before any package update**. Its root snapshot was created, but GNU tar returned exit 1 because `/boot/<machine-id>/limine_history` changed during the boot archive. That is a volatile Limine history file, not a demonstrated storage error. Package versions and the package log remained unchanged.
+
+The retry excludes only `*/limine_history` from the boot archive. A self-check with test files verified that the boot configuration and kernel entry remain included. Other archive errors still stop the run.
+
+The installed database also had two pre-existing missing dependencies: `intel-ipu6-camera-bin` required the absent `intel-ipu6-dkms-git`; `lib32-pam` required the absent `lib32-audit`. Reverse-dependency checks and a successful print-only removal resolved the affected packages into exactly two closed chains:
+
+- Legacy Intel HAL: `icamerasrc-git`, `intel-ipu6-camera-hal-git`, `intel-ipu6-camera-bin`.
+- Orphan 32-bit multimedia chain: `lib32-gst-plugins-base-libs`, `lib32-gstreamer`, `lib32-libcap`, `lib32-pam`.
+
+No installed package outside these chains required them, and the active camera relay uses libcamera. The reviewed AUR alternatives would require extra builds and include an old libcap version constraint. The prepared retry therefore removes exactly these seven packages **after the snapshot and boot backup**, using ordinary dependency-checked `pacman -R`, before the full upgrade. This cleanup has not yet been executed. It does not remove the active libcamera pipeline, the camera DKMS fixes, Steam, or the matching 32-bit NVIDIA packages in the full update target list.
+
+The retry also copies the last 200 maintenance-log lines into the operator's private cache on exit, avoiding another manual privileged-log handoff. Local administrative authentication is still required to start it.
 
 ## Sources
 
