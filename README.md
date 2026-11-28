@@ -82,11 +82,19 @@ sudo pacman -S \
   linux-cachyos-lts-nvidia-open
 ```
 
-### 4. Build the fingerprint fix
+### 4. Verify fingerprint support before applying the historical workaround
+
+Run from the laptop's active local session:
 
 ```bash
-./fingerprint/build-libfprint-sdcp.sh
+fprintd-list "$USER"
+fprintd-verify
 ```
+
+Repeat verification after reboot. The 2026-11-29 field check used unmodified
+`libfprint 1.94.100-2.1`; the user reported a successful post-reboot test. Keep a
+working current library. Review the dated [fingerprint notes](fingerprint/README.md)
+before using the older SDCP fork.
 
 ### 5. Review the component docs
 
@@ -133,7 +141,13 @@ This repository is useful for:
 
 ## Current Baseline
 
-Latest field check: [2026-11-28 recovery and maintenance](docs/maintenance-2026-11-28.md). Plasma login was restored and the full repository update installed (stable kernel 7.3.6 / Plasma 6.8.3); NVIDIA620 library alignment and Flatpak updates are verified; post-reboot hardware acceptance and backup/runtime space cleanup are still pending. The July baseline below is historical.
+Verified running baseline on 2026-11-29: stable `7.3.6-3-cachyos`, Plasma
+`6.8.3-1.1`, and loaded NVIDIA `620.73.04` with matching 32-bit/OpenCL libraries.
+SSH, Ethernet/Wi-Fi, and service health were checked live. The user replied `+`
+to a combined speaker/camera/fingerprint checklist; this is recorded as user
+confirmation rather than an independently recorded camera stream or biometric trace.
+
+Latest field check: [2026-11-28 recovery and maintenance](docs/maintenance-2026-11-28.md). Plasma login was restored and the full repository update installed (stable kernel 7.3.6 / Plasma 6.8.3); NVIDIA620 alignment, Flatpak updates, and the stable-kernel reboot are verified; bounded cache cleanup and the explicitly authorized WoWUp update remain pending. The July baseline below is historical.
 
 - Tested on `linux-cachyos` `7.1.2-3` / `linux-cachyos-rc` `7.2.rc1-2` (July 2026)
 - KDE Plasma `6.7.2`, NVIDIA driver `610`, Mesa `26.1.3`

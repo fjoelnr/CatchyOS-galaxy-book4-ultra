@@ -1,6 +1,30 @@
 # NVIDIA RTX 4070 Laptop
 
-## Status: ✅ Working
+## Status: working — live check 2026-11-29
+
+Verified after reboot into `7.3.6-3-cachyos`: `nvidia-smi` reports both userspace and
+loaded kernel driver `620.73.04`. NVIDIA package files for the LTS kernel were also
+checked; the LTS kernel was not separately booted during this acceptance test.
+
+The earlier installation mixed a 615 driver with 580xx 32-bit/OpenCL libraries.
+An unqualified update retained those legacy providers. For this machine's configured
+v3 repositories, select the real packages explicitly and keep the full transaction:
+
+```bash
+sudo pacman -Syu cachyos-v3/lib32-nvidia-utils \
+  cachyos-v3/opencl-nvidia cachyos-v3/lib32-opencl-nvidia
+```
+
+Review the replacement prompts for the three 580xx packages. Verify literal package
+names, not just virtual provides:
+
+```bash
+pacman -Q | grep -E '^(nvidia-utils|lib32-nvidia-utils|opencl-nvidia|lib32-opencl-nvidia) '
+nvidia-smi
+```
+
+All four libraries must match the installed driver's release. The original notes
+below describe the prebuilt-open-module setup; see the [field report](../docs/maintenance-2026-11-28.md).
 
 The RTX 4070 Laptop GPU works out of the box with the prebuilt open kernel modules from
 the CachyOS repositories. No DKMS required.
@@ -24,7 +48,7 @@ sudo pacman -S \
     linux-cachyos-lts-nvidia-open
 ```
 
-These packages ship driver **595.45.04** built against their respective kernels.
+On the verified 2026-11-29 baseline these packages ship driver **620.73.04** built against their respective kernels; exact versions change with full upgrades.
 
 ### Verify
 
@@ -32,7 +56,7 @@ These packages ship driver **595.45.04** built against their respective kernels.
 nvidia-smi
 ```
 
-Expected output shows the RTX 4070 Laptop with driver 595.xx and CUDA 12.x.
+Expected output identifies the RTX 4070 Laptop and matching userspace/kernel driver versions. The 2026-11-29 report showed driver 620.73.04 and CUDA UMD 13.5.
 
 ## Power Management
 
@@ -50,7 +74,7 @@ prime-run <app>
 ## Technical Details
 
 - GPU: NVIDIA GeForce RTX 4070 Laptop (AD106M)
-- Driver: 595.45.04 (open kernel modules)
+- Verified driver: 620.73.04 (open kernel modules, 2026-11-29)
 - Packages: `linux-cachyos-rc-nvidia-open`, `linux-cachyos-nvidia-open`, `linux-cachyos-lts-nvidia-open`
-- CUDA: 12.x
+- Driver report: CUDA UMD 13.5 (2026-11-29)
 - Display: handled by Intel Arc iGPU (PRIME offload setup)

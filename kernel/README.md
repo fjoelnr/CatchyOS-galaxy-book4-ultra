@@ -2,7 +2,9 @@
 
 ## Recommended Kernel
 
-**`linux-cachyos`** (stable) — tested on `7.0.3-1.1` (2026-05-02)
+**`linux-cachyos`** (stable) — reboot verified on `7.3.6-3-cachyos` (2026-11-29). The earlier baseline was `7.0.3-1.1` (2026-05-02).
+
+Stable and LTS `6.18.65-1-cachyos-lts` have the required camera DKMS files and NVIDIA620 modules. Only stable was boot-tested in this session. RC7.4 lacks the OV02C10 DKMS override and is not the accepted camera baseline. See [the field report](../docs/maintenance-2026-11-28.md).
 
 ```bash
 sudo pacman -Syu

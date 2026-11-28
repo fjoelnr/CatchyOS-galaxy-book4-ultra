@@ -122,6 +122,22 @@ The running kernel is still7.2.7 until reboot. The next acceptance test is booti
 
 Root free space is now approximately **7GiB** after the updates, runtime downloads, and retained backups. After the stable boot is accepted, identify and prune redundant maintenance archives, unneeded Flatpak runtimes, and package-cache versions while retaining a verified rollback snapshot and its matching boot backup. Do not start further AUR builds before recovering adequate space. The eight AUR candidates and the HytaleLauncher GNOME48 runtime limitation remain open; this is not a fully accepted post-reboot hardware baseline yet.
 
+## Stable reboot acceptance and cleanup preparation — 2026-11-29
+
+The laptop rebooted successfully into **7.3.6-3-cachyos**. A local graphical session is active and key-authenticated SSH returned without manual service startup. Live `nvidia-smi` reports both NVIDIA userspace and KMD at **620.73.04**. Neither system nor user systemd units are failed. Ethernet and Wi-Fi are connected, Bluetooth is powered, and the MAX98390, OV02C10, ipu-bridge, v4l2loopback, and Samsung platform modules are loaded. PipeWire selects the internal speaker output. The local patched libcamera0.7.2 enumerates the internal sensor through its simple pipeline.
+
+The user answered `+` to a combined question about audible speakers, the camera image, and local `fprintd-verify`. The response was explicitly interpreted in chat as confirmation of those three tests. This is user-reported acceptance, not an independently stored camera capture or fingerprint trace.
+
+The boot journal still contains ACPI/firmware diagnostics and an old battery-threshold udev rule targeting an absent sysfs attribute. No battery or firmware settings were changed to hide those messages. RC7.4 camera support remains unaccepted; the stable and LTS module files are the supported maintenance targets.
+
+Root free space is approximately6.8GiB. Cache inventory found8GiB in `/var/cache/pacman/pkg`,4.4GiB in user Flatpaks, and13GiB in system Flatpaks. `/var/tmp` and `/var/cache` are separate Btrfs subvolumes, so their redundant archives/cache can be reclaimed without deleting the retained root snapshots. A cache dry run selected **5.86GiB** while protecting every cached version of the installed kernel, NVIDIA, Plasma-workspace, camera, fingerprint, and loopback packages. User-scope unused Flatpak cleanup completed and removed old580/615 GPU runtimes while retaining the pinned620 extension.
+
+A bounded cleanup helper is staged but not executed. It first validates the pre-update snapshot and boot archive and compares the retained post-update stable kernel/initramfs archive with the live boot files. It removes only the failed first attempt's duplicate boot archive, prunes the reviewed nonprotected cache candidates, and removes only unused system Flatpak runtimes. Both the pre-update and current boot archives remain. It creates a new accepted root snapshot after completion; it does not delete existing snapshots or application data.
+
+The user explicitly authorized updating WoWUp CF from2.22.0 to2.25.5 after automatic review required specific approval for the AUR recipe's AppImage extraction. The reviewed recipe and launcher files were inspected; all four source SHA256 checks passed. `makepkg` completed as the normal user and produced `wowup-cf-bin 1:2.25.5-1`. Package SHA256: `c9c67a70afa16cbbfab542c15ee3c9d037372f5f64ef136202e9f83d8d8ae9f6`. Installation is included in the staged cleanup helper and is **still pending**. The helper was syntax-checked and refuses non-root execution.
+
+The other seven AUR candidates remain unevaluated for installation: accounts-qml-module, kwin-x11, lib32-libtirpc, lib32-mpg123, lib32-openal, lib32-orc, and litehtml0.9. Several have no installed-package consumer; no broader orphan purge or automatic rebuild was performed. HytaleLauncher's GNOME48 runtime remains a vendor/application follow-up.
+
 ## Sources
 
 - Live SSH command output from this maintenance session: `pacman -Q/-Qkk`, `journalctl`, `loginctl`, `dkms status`, `nvidia-smi`, `cam --list`, `nmcli`, and `checkupdates`.

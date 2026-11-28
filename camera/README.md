@@ -1,6 +1,20 @@
 # Camera — OmniVision OV02C10 (Intel IPU6)
 
-## Status: ✅ Working (libcamera SimplePipeline)
+## Latest local field check — 2026-11-29
+
+On stable `7.3.6-3-cachyos`, the local patched `libcamera v0.7.2+dirty` enumerates
+the internal OV02C10 camera through the `simple` pipeline. Library linkage is complete;
+OV02C10 and ipu-bridge DKMS overrides are installed for the stable and LTS kernels.
+The user replied `+` to a combined checklist including the displayed camera image.
+This is user-reported visual acceptance; no camera frames were captured or retained
+by the maintenance session. Sensor crop/property warnings remain in enumeration logs.
+
+The RC 7.4 tree lacks the patched OV02C10 DKMS override. Use the accepted stable kernel;
+do not extrapolate camera support to that RC. The version-specific build notes below
+are historical and must be matched to the installed libcamera before rebuilding.
+See the [maintenance report](../docs/maintenance-2026-11-28.md).
+
+## Historical setup: libcamera SimplePipeline
 
 The Galaxy Book 4 Ultra uses an OmniVision OV02C10 sensor connected via MIPI CSI-2 to
 the Intel IPU6. After three patches and using the `simple` libcamera pipeline, the
